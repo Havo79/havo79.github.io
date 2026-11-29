@@ -127,6 +127,11 @@ h1{margin:0;font-family:var(--font-display);font-weight:700;color:var(--berry);f
 .plan.featured .tick{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.35rem;font-size:.95rem}
 .plan.featured .tick li{display:grid;grid-template-columns:22px 1fr;gap:.45rem}
 .plan.featured .tick svg{width:18px;height:18px;margin-top:.2rem}
+.offer{background:rgba(255,255,255,.12);border-radius:16px;padding:.9rem 1rem;display:flex;flex-direction:column;gap:.2rem}
+.offer-old{font-size:.95rem;color:var(--blush)}
+.offer-old s{color:var(--on-berry);font-weight:600}
+.offer-now{font-size:.95rem;font-weight:600;color:var(--on-berry)}
+.offer strong{font-family:var(--font-display);font-size:2.4rem;line-height:1.1;color:var(--on-berry);font-variant-numeric:tabular-nums}
 .ribbon{align-self:flex-start;background:var(--paper);color:var(--berry-deep);font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;border-radius:999px;padding:.25rem .75rem}
 
 /* Thanh toán */
@@ -293,7 +298,11 @@ footer .sign{font-family:var(--font-display);font-style:italic;font-size:1.15rem
           <span class="ribbon">Ưu đãi</span>
           <div class="plan-head">
             <div><div class="plan-name">Gói 1</div><h3>Khởi động, học riêng</h3></div>
-            <div class="price"><s>399.000đ</s><strong>299.000đ</strong></div>
+          </div>
+          <div class="offer">
+            <p class="offer-old">Học phí chính thức: <s>399.000đ</s></p>
+            <p class="offer-now">Hôm nay chị em đăng ký ngay cùng Hà, chỉ còn</p>
+            <strong>299.000đ</strong>
           </div>
           <ul class="tick">
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Khóa 14 ngày đánh thức nét thanh xuân</span></li>

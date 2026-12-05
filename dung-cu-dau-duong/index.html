@@ -92,12 +92,13 @@ footer a{color:var(--pink)}
 <section id="s1">
   <h2 class="step serif">1. Chọn sản phẩm</h2>
   <div id="list"></div>
+  <noscript><div class="note"><b>Trang cần bật JavaScript để chọn sản phẩm.</b> Bạn hãy mở đường link này bằng Chrome hoặc Safari (không mở bản xem trước của tệp), hoặc nhắn Zalo <a href="https://zalo.me/0918149058">0918 149 058</a> để đặt hàng.</div></noscript>
   <div class="note"><b>Phí ship:</b> khách tự trả (chưa tính vào tổng tiền). <b>Từ 5 sản phẩm trở lên:</b> bạn nhắn Zalo <a href="https://zalo.me/0918149058" target="_blank" rel="noopener">0918 149 058</a> để được tư vấn ưu đãi. Kết quả khác nhau tuỳ cơ địa và sự kiên trì của mỗi người.</div>
 </section>
 
 <section id="s2" hidden>
   <button class="back" id="back2" type="button">← Quay lại chọn sản phẩm</button>
-  <h2 class="step serif">2. Điền thông tin thanh toán</h2>
+  <h2 class="step serif">2. Thông tin nhận hàng</h2>
   <div class="box">
     <form id="f" novalidate>
       <label>Họ và tên <em>*</em><input id="name" autocomplete="name"></label>
@@ -147,7 +148,7 @@ footer a{color:var(--pink)}
 
 <div class="bar" id="bar"><div class="wrap">
   <div><small id="cnt">Tạm tính (0 sản phẩm)</small><b id="tot">0đ</b></div>
-  <button class="btn" id="go" type="button" disabled>Điền thông tin thanh toán</button>
+  <button class="btn" id="go" type="button" disabled>Đặt hàng</button>
 </div></div>
 <div class="toast" id="toast">Đã chép</div>
 <script>
@@ -2469,7 +2470,7 @@ var qrcode = function() {
   var ACC="0071001401761", BIN="970436";
   var $=function(id){return document.getElementById(id)};
   var qty={}, all={};
-  function vnd(n){return n.toLocaleString("vi-VN")+"đ"}
+  function vnd(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,".")+"đ"}
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
   var html="";
   CATS.forEach(function(c){
@@ -2486,7 +2487,7 @@ var qrcode = function() {
   function totals(){var n=0,t=0;for(var k in qty){n+=qty[k];t+=qty[k]*all[k].c}return {n:n,t:t}}
   function refresh(){var s=totals();$("cnt").textContent="Tạm tính ("+s.n+" sản phẩm)";$("tot").textContent=vnd(s.t);$("go").disabled=s.n===0;
     for(var k in qty){$("q-"+k).textContent=qty[k];$("c-"+k).classList.toggle("on",qty[k]>0)}}
-  $("list").addEventListener("click",function(e){var b=e.target.closest("button[data-id]");if(!b)return;var id=b.getAttribute("data-id");qty[id]=Math.max(0,Math.min(99,qty[id]+parseInt(b.getAttribute("data-d"),10)));refresh()});
+  $("list").addEventListener("click",function(e){var b=e.target;while(b&&b!==this&&!(b.getAttribute&&b.getAttribute("data-id")))b=b.parentNode;if(!b||b===this)return;var id=b.getAttribute("data-id");qty[id]=Math.max(0,Math.min(99,qty[id]+parseInt(b.getAttribute("data-d"),10)));refresh()});
   function show(sec){["s1","s2","s3"].forEach(function(x){$(x).hidden=(x!==sec)});$("bar").hidden=(sec==="s3");document.body.style.paddingBottom=sec==="s3"?"30px":"";window.scrollTo({top:0,behavior:"smooth"})}
   $("go").onclick=function(){show("s2")};
   $("back2").onclick=function(){show("s1")};
@@ -2515,7 +2516,7 @@ var qrcode = function() {
     $("amtcopy").onclick=function(){copy(String(s.t))};$("ckcopy").onclick=function(){copy(ck)};
     var q=qrcode(0,"M");q.addData(vietqr(s.t,ck));q.make();$("qr").innerHTML=q.createSvgTag({cellSize:6,margin:2,scalable:true});
     msg="Chào Thanh Hà, mình vừa đặt dụng cụ/dầu dưỡng D.Coach:\n"+lines.join("\n")+"\nTổng: "+vnd(s.t)+" (chưa gồm phí ship)"+"\nHọ tên: "+n+"\nSĐT: "+p+(em?"\nEmail: "+em:"")+"\nĐịa chỉ nhận hàng: "+ad+(nt?"\nGhi chú: "+nt:"")+"\nNội dung CK: "+ck+"\nMình gửi kèm ảnh chuyển khoản nhé.";
-    try{fetch("https://script.google.com/macros/s/AKfycbzlm5IGDYKs6BiFRAeLjtMnW5hZWm1h3_FfOIhBUXOYjJuHjWgrpCeVFCelts7H1M0n/exec",{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams({kind:"order",name:n,phone:p,email:em,addr:ad,items:lines.join("; ").replace(/- /g,""),total:String(s.t),code:ck,note:nt}).toString()})}catch(x){}
+    try{fetch("https://script.google.com/macros/s/AKfycbzlm5IGDYKs6BiFRAeLjtMnW5hZWm1h3_FfOIhBUXOYjJuHjWgrpCeVFCelts7H1M0n/exec",{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams({kind:"order",name:n,phone:p,email:em,addr:ad,items:lines.join("; ").replace(/- /g,""),total:String(s.t),code:ck,note:nt}).toString()}).catch(function(){})}catch(x){}
     show("s3");
   });
   $("copymsg").onclick=function(){copy(msg)};

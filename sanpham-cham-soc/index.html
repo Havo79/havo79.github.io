@@ -79,6 +79,20 @@ footer a{color:var(--pink)}
 .toast.on{opacity:1}
 @media(max-width:700px){.paygrid{grid-template-columns:1fr}.paygrid #qrwrap{max-width:260px;margin:0 auto}.grid{grid-template-columns:1fr 1fr;gap:10px}.card .body{padding:10px 12px 12px}.card h4{font-size:14.5px}.card p.d{display:none}.price{font-size:15px}.qty button{flex:0 0 40px;height:38px}.row{flex-direction:column;align-items:flex-start;gap:8px}}
 @media(max-width:380px){.grid{grid-template-columns:1fr}}
+
+/* Quà tặng cho khách (giống khoá 14 ngày) */
+.gifts{background:#fff;border:1px solid var(--line);border-radius:20px;padding:1.4rem 1.1rem;margin:0 0 22px}
+.gifts .kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--pink);font-weight:700;margin:0 0 4px}
+.gifts h2{font-family:Georgia,serif;color:var(--pink-d);font-size:1.6rem;margin:0 0 14px;line-height:1.2}
+.gift-list{list-style:none;margin:0 0 1.2rem;padding:0;display:flex;flex-direction:column;gap:.9rem}
+.gift-list li{display:grid;grid-template-columns:44px 1fr;gap:.8rem;align-items:start}
+.gicon{width:44px;height:44px;border-radius:12px;background:var(--pink-xl);color:var(--pink);display:grid;place-items:center}
+.gicon svg{width:22px;height:22px}
+.gift-list strong{display:block;color:var(--ink);line-height:1.35}
+.gift-list span{font-size:.88rem;color:var(--mute)}
+.gift-ctas{display:flex;flex-direction:column;gap:.7rem}
+.gift-ctas .btn{text-align:center;display:block}
+.group-note{margin-top:1rem;font-size:.88rem;color:var(--mute);text-align:center}
 </style>
 </head>
 <body>
@@ -89,6 +103,34 @@ footer a{color:var(--pink)}
 </header>
 
 <main class="wrap">
+      <div class="gifts">
+        <p class="kicker">Quà tặng miễn phí</p>
+        <h2>Mình đang tặng chị em</h2>
+        <ul class="gift-list">
+          <li>
+            <span class="gicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/><path d="M9 8h6"/></svg></span>
+            <div><strong>Cẩm nang "Giải mã lão hóa gương mặt"</strong><span>Hiểu gương mặt mình đang lão hóa ở tầng nào</span></div>
+          </li>
+          <li>
+            <span class="gicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4-2.5z"/></svg></span>
+            <div><strong>Bộ 7 video tập dưỡng nhan</strong><span>Tập theo tại nhà, mỗi ngày một chút</span></div>
+          </li>
+          <li>
+            <span class="gicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2.5"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14"/></svg></span>
+            <div><strong>Bộ 3 livestream tập 90 phút</strong><span>Về khí huyết, mạc cơ và cơ mặt</span></div>
+          </li>
+          <li>
+            <span class="gicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/><path d="M8.5 12.5c.7.8 1.5 1.2 2.5 1.2s1.8-.4 2.5-1.2"/><path d="M9 9.2h.01M13 9.2h.01"/></svg></span>
+            <div><strong>Bản phân tích mức độ lão hóa mặt</strong><span>Để biết được chị em đang lão hóa mức độ nào, và nên ưu tiên chăm gì.</span></div>
+          </li>
+        </ul>
+        <div class="gift-ctas">
+          <a class="btn" href="https://zalo.me/g/gyguvg784" target="_blank" rel="noopener">Vào nhóm Zalo nhận quà 1, 2, 3</a>
+          <a class="btn ghost" href="https://zalo.me/0918149058" target="_blank" rel="noopener">Nhắn Zalo Hà nhận bản phân tích</a>
+        </div>
+        <p class="group-note">Nhóm Zalo cộng đồng miễn phí: chia sẻ kiến thức dưỡng nhan, workshop chuyên sâu, tập thở dưỡng nhan hàng ngày.</p>
+      </div>
+
 <section id="s1">
   <h2 class="step serif">1. Chọn sản phẩm</h2>
   <p class="hint">Bấm nút <b>Chọn mua</b> ở sản phẩm bạn muốn. Chọn xong, nút <b>Đặt hàng</b> ở dưới màn hình sẽ sáng lên để bạn bấm tiếp.</p>

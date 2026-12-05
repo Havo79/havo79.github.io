@@ -92,7 +92,7 @@ footer a{color:var(--pink)}
 <section id="s1">
   <h2 class="step serif">1. Chọn sản phẩm</h2>
   <div id="list"></div>
-  <div class="note"><b>Từ 5 sản phẩm trở lên:</b> bạn nhắn Zalo <a href="https://zalo.me/0918149058" target="_blank" rel="noopener">0918 149 058</a> để được tư vấn ưu đãi. Kết quả khác nhau tuỳ cơ địa và sự kiên trì của mỗi người.</div>
+  <div class="note"><b>Phí ship:</b> khách tự trả (chưa tính vào tổng tiền). <b>Từ 5 sản phẩm trở lên:</b> bạn nhắn Zalo <a href="https://zalo.me/0918149058" target="_blank" rel="noopener">0918 149 058</a> để được tư vấn ưu đãi. Kết quả khác nhau tuỳ cơ địa và sự kiên trì của mỗi người.</div>
 </section>
 
 <section id="s2" hidden>
@@ -2509,12 +2509,13 @@ var qrcode = function() {
     err.textContent="";
     var ck="DC "+p, rows="", lines=[];
     for(var k in qty){if(qty[k]>0){rows+='<tr><td>'+esc(all[k].n)+' × '+qty[k]+'</td><td>'+vnd(all[k].c*qty[k])+'</td></tr>';lines.push("- "+all[k].n+" x"+qty[k])}}
-    rows+='<tr class="tot"><td>Tổng cộng</td><td>'+vnd(s.t)+'</td></tr>';
+    rows+='<tr class="tot"><td>Tổng cộng <small style="font-weight:400;color:var(--mute)">(chưa gồm phí ship, khách tự trả)</small></td><td>'+vnd(s.t)+'</td></tr>';
     $("sum").innerHTML=rows;
     $("pname").textContent=n;$("amt").textContent=vnd(s.t);$("ck").textContent=ck;$("ck2").textContent=ck;
     $("amtcopy").onclick=function(){copy(String(s.t))};$("ckcopy").onclick=function(){copy(ck)};
     var q=qrcode(0,"M");q.addData(vietqr(s.t,ck));q.make();$("qr").innerHTML=q.createSvgTag({cellSize:6,margin:2,scalable:true});
-    msg="Chào Thanh Hà, mình vừa đặt dụng cụ/dầu dưỡng D.Coach:\n"+lines.join("\n")+"\nTổng: "+vnd(s.t)+"\nHọ tên: "+n+"\nSĐT: "+p+(em?"\nEmail: "+em:"")+"\nĐịa chỉ nhận hàng: "+ad+(nt?"\nGhi chú: "+nt:"")+"\nNội dung CK: "+ck+"\nMình gửi kèm ảnh chuyển khoản nhé.";
+    msg="Chào Thanh Hà, mình vừa đặt dụng cụ/dầu dưỡng D.Coach:\n"+lines.join("\n")+"\nTổng: "+vnd(s.t)+" (chưa gồm phí ship)"+"\nHọ tên: "+n+"\nSĐT: "+p+(em?"\nEmail: "+em:"")+"\nĐịa chỉ nhận hàng: "+ad+(nt?"\nGhi chú: "+nt:"")+"\nNội dung CK: "+ck+"\nMình gửi kèm ảnh chuyển khoản nhé.";
+    try{fetch("https://script.google.com/macros/s/AKfycbzlm5IGDYKs6BiFRAeLjtMnW5hZWm1h3_FfOIhBUXOYjJuHjWgrpCeVFCelts7H1M0n/exec",{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams({kind:"order",name:n,phone:p,email:em,addr:ad,items:lines.join("; ").replace(/- /g,""),total:String(s.t),code:ck,note:nt}).toString()})}catch(x){}
     show("s3");
   });
   $("copymsg").onclick=function(){copy(msg)};

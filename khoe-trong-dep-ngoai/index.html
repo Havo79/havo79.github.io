@@ -2551,7 +2551,7 @@ var qrcode = function() {
 </script>
 <script>
 (function(){
-  var SHEET_URL=""; // dán link Web App của Google Apps Script vào đây
+  var SHEET_URL="https://script.google.com/macros/s/AKfycbzlm5IGDYKs6BiFRAeLjtMnW5hZWm1h3_FfOIhBUXOYjJuHjWgrpCeVFCelts7H1M0n/exec";
   var ACC="0071001401761", BIN="970436", AMOUNT="949000";
   function tlv(id,v){return id+(v.length<10?"0":"")+v.length+v;}
   function crc16(s){var c=0xFFFF;for(var i=0;i<s.length;i++){c^=s.charCodeAt(i)<<8;for(var j=0;j<8;j++){c=(c&0x8000)?((c<<1)^0x1021):(c<<1);c&=0xFFFF;}}return ("0000"+c.toString(16).toUpperCase()).slice(-4);}

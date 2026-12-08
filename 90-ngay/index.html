@@ -111,6 +111,17 @@ details[open] summary::after{content:"−"}
 .price strong{font-family:var(--font-display);font-size:2.1rem;line-height:1.1;color:var(--berry-deep);font-variant-numeric:tabular-nums}
 .courses{display:flex;flex-direction:column;gap:1.1rem}
 
+/* Kết quả học viên */
+.results{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;align-items:start}
+.results figure{margin:0;min-width:0;background:var(--paper);border:1px solid var(--blush-2);border-radius:16px;padding:.5rem;display:flex;flex-direction:column;gap:.5rem}
+.results figure.wide{grid-column:1 / -1}
+.results img{width:100%;height:auto;border-radius:10px;display:block}
+.results figcaption{font-size:.82rem;color:var(--ink-soft);line-height:1.4;padding:0 .2rem .2rem}
+.results figcaption b{color:var(--berry-deep)}
+.msgs{margin-top:1rem}
+.privacy{margin-top:.8rem;font-size:.8rem;color:var(--ink-soft);text-align:center}
+@media (max-width:360px){.results{grid-template-columns:1fr}}
+
 /* Combo */
 .combo{background:var(--berry);color:var(--on-berry);border-radius:24px;padding:1.6rem 1.3rem;display:flex;flex-direction:column;gap:1rem;box-shadow:0 18px 36px -20px var(--berry-deep)}
 .combo .ribbon{align-self:flex-start;background:var(--paper);color:var(--berry-deep);font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;border-radius:999px;padding:.25rem .75rem}
@@ -330,6 +341,29 @@ footer .sign{font-family:var(--font-display);font-style:italic;font-size:1.15rem
           <a class="btn btn-ghost" href="#dang-ky" data-plan="3">Đăng ký Khóa 3</a>
         </article>
       </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="kicker">Kết quả thật</p>
+      <h2>Học viên D.Coach sau khi tập</h2>
+      <div class="results">
+        <figure><img src="kq/ba1.jpg" alt="Ảnh trước và sau của học viên, vùng mắt" loading="lazy"><figcaption><b>Trước · Sau</b></figcaption></figure>
+        <figure><img src="kq/ba5.jpg" alt="Ảnh trước ngày 23/06/2026 và sau ngày 27/07/2026 của học viên, vùng mắt" loading="lazy"><figcaption><b>23/06 · 27/07/2026</b></figcaption></figure>
+        <figure><img src="kq/ba2.jpg" alt="Ảnh trước và sau của học viên, vùng mặt dưới" loading="lazy"><figcaption><b>Trước · Sau</b></figcaption></figure>
+        <figure><img src="kq/ba4.jpg" alt="Ảnh trước và sau của học viên, vùng mặt dưới và cổ" loading="lazy"><figcaption><b>Trước · Sau</b></figcaption></figure>
+        <figure class="wide"><img src="kq/ba3.jpg" alt="Ảnh trước và sau của học viên, góc nghiêng và chính diện, vùng hàm và cổ" loading="lazy"><figcaption><b>Trước · Sau</b>, góc nghiêng và chính diện</figcaption></figure>
+      </div>
+      <div class="results msgs">
+        <figure class="wide"><img src="kq/tn2.jpg" alt="Tin nhắn học viên: sau 60 ngày tập 1:1, da mặt sáng nhiều, vùng mắt không còn quầng thâm, bạn bè gặp lại bảo trông trẻ đẹp ra nhiều" loading="lazy"></figure>
+        <figure><img src="kq/tn1.jpg" alt="Tin nhắn học viên: tập mấy bữa thấy kết quả ok, tự tin hơn khi gương mặt thay đổi" loading="lazy"></figure>
+        <figure><img src="kq/tn3.jpg" alt="Tin nhắn học viên: từ hôm làm dưỡng nhan cổ pháp mặt mềm mại thật, trước gò má cao lắm" loading="lazy"></figure>
+        <figure class="wide"><img src="kq/ba6.jpg" alt="Tin nhắn học viên: tranh thủ tập theo video, rãnh cười bớt đi" loading="lazy"></figure>
+        <figure class="wide"><img src="kq/tn5.jpg" alt="Tin nhắn học viên: tập xong 1 tiếng đả thông thấy mặt nhẹ nhõm hơn" loading="lazy"></figure>
+        <figure class="wide"><img src="kq/tn4.jpg" alt="Tin nhắn học viên: tập buổi được buổi không nhưng thấy da tươi nhuận, sáng hơn" loading="lazy"></figure>
+      </div>
+      <p class="privacy">Ảnh đã được làm mờ một phần để giữ kín thông tin học viên.</p>
     </div>
   </section>
 

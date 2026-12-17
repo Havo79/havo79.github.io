@@ -224,9 +224,9 @@ textarea.t{min-height:84px;resize:vertical}
 (function(){
   "use strict";
   var ZALO_PHONE = "0918149058";
-  // Lưu vào Google Sheet (tab "Khảo sát") qua Apps Script của trang dụng cụ. Bật true sau khi Hà dán mã vào Apps Script.
-  var LUU_SHEET = false;
-  var SHEET_URL = "https://script.google.com/macros/s/AKfycbzlm5IGDYKs6BiFRAeLjtMnW5hZWm1h3_FfOIhBUXOYjJuHjWgrpCeVFCelts7H1M0n/exec";
+  // Lưu vào Google Sheet "ĐẶT DỤNG CỤ TẬP DƯỠNG NHAN CỔ PHÁP (Responses)", tab "Khảo sát" (Apps Script gắn với file đó).
+  var LUU_SHEET = true;
+  var SHEET_URL = "https://script.google.com/macros/s/AKfycby59DKh8jgSmXmUexjtZUu6sb-Xf_ukixB6FOHK71F_LMYcw3OTtkEap9CIkrx91oWT/exec";
 
   // 7 tầng, mỗi tầng 5 câu, mỗi câu 0/1/2 điểm -> tối đa 10 điểm
   var LAYERS = [

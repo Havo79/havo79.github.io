@@ -163,7 +163,7 @@ textarea.t{min-height:84px;resize:vertical}
       </div>
       <div class="card">
         <h2>Gợi ý gói tập</h2>
-        <p>Sau đây là gợi ý gói tập luyện phù hợp cho bạn.</p>
+        <p>Dựa vào kết quả của bạn, Hà gợi ý khóa học phù hợp như sau.</p>
         <div id="pkgs"></div>
       </div>
       <div class="card">
@@ -272,11 +272,11 @@ textarea.t{min-height:84px;resize:vertical}
   ];
 
   var PKG = {
-    nhan110:  {group:"Dưỡng nhan (gương mặt)", name:"Dưỡng nhan cổ pháp cơ bản 110 video"},
-    nhan30:   {group:"Dưỡng nhan (gương mặt)", name:"30 ngày trẻ hóa gương mặt toàn diện"},
-    than21:   {group:"Dưỡng thân (phần thân)", name:"21 ngày kích hoạt mạc cơ toàn thân"},
-    than30:   {group:"Dưỡng thân (phần thân)", name:"30 ngày phục hồi tuyến lực và hệ cơ trung tâm"},
-    khihuyet: {group:"Dưỡng thân (phần thân)", name:"30 ngày thông kinh lạc - dưỡng khí huyết"}
+    k14:   {name:"14 ngày đánh thức nét thanh xuân", desc:"Khóa khởi đầu nhẹ nhàng, nhận video mỗi ngày trong nhóm Zalo, có coach đồng hành.", url:"../14-ngay/"},
+    l1:    {name:"30 ngày Xây nền gương mặt (Level 1)", desc:"Xây nền vững cho gương mặt trước khi tăng cường.", url:"../90-ngay/"},
+    l2:    {name:"30 ngày Độ cơ mặt (Level 2)", desc:"Tăng cường hệ cơ mặt sau khi đã có nền.", url:"../90-ngay/"},
+    l3:    {name:"30 ngày Trẻ hóa gương mặt toàn diện (Level 3)", desc:"Củng cố và trẻ hóa toàn diện.", url:"../90-ngay/"},
+    combo: {name:"Trọn lộ trình 90 ngày (Level 1 + 2 + 3)", desc:"Đi trọn từ xây nền đến trẻ hóa toàn diện.", url:"../90-ngay/"}
   };
   var SCALE = ["Chưa nhận thấy","Có, nhưng chưa rõ","Có, khá rõ"];
 
@@ -363,18 +363,14 @@ textarea.t{min-height:84px;resize:vertical}
       ? '<ul class="clean">' + clear.map(function(x){ return '<li>' + x.n + ' · ' + x.s + '/10</li>'; }).join("") + '</ul>'
       : '<p>Chưa có tầng nào ở mức rõ (từ 5/10 trở lên).</p>';
 
-    // Gợi ý gói tập
-    var goals = vals("goal"), start = val("start");
-    var gAll = goals.indexOf("all") > -1;
-    var rec = ["nhan110"];
-    if (face >= 4 || start === "1") rec.push("nhan30");
-    var body = [];
-    if (scores[0] >= 5 || goals.indexOf("than") > -1 || gAll) body.push("than30");
-    if (scores[3] >= 5 || start === "1") body.push("than21");
-    if (scores[4] >= 5 || goals.indexOf("sacdien") > -1 || gAll || !body.length) body.push("khihuyet");
-    rec = rec.concat(body);
-    var html = "", lastG = "";
-    rec.forEach(function(k){ var p = PKG[k]; if (p.group !== lastG){ html += '<p class="pkg-group">' + p.group + '</p>'; lastG = p.group; } html += '<div class="pkg">' + p.name + '</div>'; });
+    // Gợi ý gói tập: khóa của Hà
+    var goals = vals("goal"), start = val("start"), expv = +val("exp");
+    var rec = [expv <= 1 ? "k14" : "l1"];
+    if (start === "1" || face >= 7) rec.push("combo");
+    else if (face >= 4 && rec.indexOf("l1") < 0) rec.push("l1");
+    var html = "";
+    rec.forEach(function(k, i){ var p = PKG[k];
+      html += '<p class="pkg-group">' + (i === 0 ? "Nên bắt đầu với" : "Bước tiếp theo") + '</p><div class="pkg">' + p.name + '<div style="font-weight:400;font-size:.9rem;color:var(--ink-soft);margin-top:2px">' + p.desc + ' <a href="' + p.url + '" target="_blank" rel="noopener" style="color:var(--berry);font-weight:600">Xem chi tiết</a></div></div>'; });
     document.getElementById("pkgs").innerHTML = html;
 
     // Nhịp tập
@@ -393,7 +389,7 @@ textarea.t{min-height:84px;resize:vertical}
     // Ô chọn gói trong form, tích sẵn gói được gợi ý
     var choices = "";
     Object.keys(PKG).forEach(function(k){
-      var p = PKG[k], label = (p.group.indexOf("nhan") > -1 ? "Dưỡng nhan: " : "Dưỡng thân: ") + p.name;
+      var label = PKG[k].name;
       choices += '<label class="opt"><input type="checkbox" name="pkg" value="' + label + '"' + (rec.indexOf(k) > -1 ? " checked" : "") + '><span>' + label + '</span></label>';
     });
     choices += '<label class="opt"><input type="checkbox" name="pkg" value="Chưa chắc, cần tư vấn"><span>Chưa chắc, cần tư vấn</span></label>';

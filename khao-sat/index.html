@@ -224,6 +224,9 @@ textarea.t{min-height:84px;resize:vertical}
 (function(){
   "use strict";
   var ZALO_PHONE = "0918149058";
+  // Lưu vào Google Sheet (tab "Khảo sát") qua Apps Script của trang dụng cụ. Bật true sau khi Hà dán mã vào Apps Script.
+  var LUU_SHEET = false;
+  var SHEET_URL = "https://script.google.com/macros/s/AKfycbzlm5IGDYKs6BiFRAeLjtMnW5hZWm1h3_FfOIhBUXOYjJuHjWgrpCeVFCelts7H1M0n/exec";
 
   // 7 tầng, mỗi tầng 5 câu, mỗi câu 0/1/2 điểm -> tối đa 10 điểm
   var LAYERS = [
@@ -439,6 +442,16 @@ textarea.t{min-height:84px;resize:vertical}
     lines.push("• Gói quan tâm: " + pk.join("; "));
     if (note) lines.push("• Chia sẻ thêm: " + note);
     var text = lines.join("\n");
+    if (LUU_SHEET) {
+      try {
+        var d = {kind:"khaosat", name:name, phone:phone, email:email, age:age,
+          goals: (R.goals.indexOf("all") > -1 ? ["all"] : R.goals).map(function(g){ return GOAL_TXT[g]; }).join(", "),
+          exp: EXP_TXT[+val("exp")], time: TIME_TXT[+val("time")], start: (val("start") === "1" ? "Lộ trình trọn vẹn" : "Nhẹ nhàng"),
+          health: R.health.join(", "), face: String(R.face), level: R.level, pkgs: pk.join("; "), note: note};
+        R.scores.forEach(function(v, i){ d["t" + (i+1)] = String(v); });
+        fetch(SHEET_URL, {method:"POST", mode:"no-cors", headers:{"Content-Type":"application/x-www-form-urlencoded"}, body:new URLSearchParams(d).toString()}).catch(function(){});
+      } catch(x) {}
+    }
     document.getElementById("summary").textContent = text;
     copy(text).then(function(){ document.getElementById("copyMsg").textContent = "Đã sao chép!"; });
     show(cur + 1);

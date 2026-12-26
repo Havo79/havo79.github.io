@@ -464,6 +464,7 @@ ul.clean li{margin:4px 0}
     goals: { than: false, mat: false, sacdien: false },
     experience: null, time: null, start: null,
     safety: [],
+    safetyNone: false, // "Không có vấn đề nào ở trên": chỉ hiển thị, nơi nhận vẫn nhận safety rỗng như trang chung
     answers: {} // answers[layerId] = [5 giá trị: 0/1/2 hoặc null]
   };
   LAYER_DATA.forEach(function (l) { state.answers[l.id] = [null, null, null, null, null]; });
@@ -498,7 +499,7 @@ ul.clean li{margin:4px 0}
     }).join('');
     el('safetyChoices').innerHTML = SAFETY.map(function (t, i) {
       return choiceHtml('safety', String(i), t, state.safety.indexOf(i) >= 0, 'checkbox');
-    }).join('');
+    }).join('') + choiceHtml('safety', 'none', 'Không có vấn đề nào ở trên', state.safetyNone, 'checkbox');
   }
 
   function allGoals() { return state.goals.than && state.goals.mat && state.goals.sacdien; }
@@ -518,6 +519,13 @@ ul.clean li{margin:4px 0}
     el('timeChoices').addEventListener('change', function (e) { state.time = parseInt(e.target.value, 10); renderIntro(); });
     el('startChoices').addEventListener('change', function (e) { state.start = parseInt(e.target.value, 10); renderIntro(); });
     el('safetyChoices').addEventListener('change', function (e) {
+      if (e.target.value === 'none') {
+        state.safetyNone = e.target.checked;
+        if (state.safetyNone) state.safety = [];
+        renderIntro();
+        return;
+      }
+      state.safetyNone = false;
       var i = parseInt(e.target.value, 10);
       var pos = state.safety.indexOf(i);
       if (e.target.checked && pos < 0) state.safety.push(i);

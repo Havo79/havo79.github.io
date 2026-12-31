@@ -2516,7 +2516,7 @@ var qrcode = function() {
     {id:"rum",n:"Ngải rum 54 viên (hộp)",d:"Hộp 54 viên · thương hiệu Nam Kinh Đồng Nhân Đường, Trung Quốc. Dùng phối hợp với đào hoa cứu, tăng nhiệt cho đá biên, bổ sung năng lượng từ hoa rum.",c:170000,i:"e2/dc/61/8d/551bee50860ed5f818806f4f8d6d5ba27f59bb86b3004b2d8ab2e7ed-w:800-h:800-l:208067-t:image/jpeg.jpg"},
     {id:"nhung",n:"Ngải nhung 54 viên (hộp)",d:"Hộp 54 viên · thương hiệu Nam Kinh Đồng Nhân Đường, Trung Quốc. Dùng phối hợp với đào hoa cứu.",c:110000,i:"85/67/ab/25/e079e28e92a5544975c22502d9f39e4659f87e1b89c94d14d6079925-w:800-h:800-l:232742-t:image/jpeg.jpg"}]},
    {t:"Miếng dán định hình",p:[
-    {id:"danmacco",n:"Set 10 hộp miếng dán định hình mạc cơ",d:"• Loại hình giọt nước (27 miếng/hộp): dán nếp nhăn vùng mắt, nhăn mũi, nhăn ấn đường 1 nếp\n• Loại hình chữ T (12 miếng/hộp): dán ấn đường nhiều nếp, đầu lông mày bó, rãnh cười\n• Loại hình lưỡi liềm (24 miếng/hộp): dán nếp nhăn dưới mắt, rãnh lệ, nhăn trán\nMiếng dán không làm hết nếp nhăn, hỗ trợ định hình mạc cơ sau tập luyện, kết quả khác nhau ở mỗi người.",c:300000,f:"mieng-dan-dinh-hinh.jpg",show:true,choose:true},
+    {id:"danmacco",n:"Set 10 hộp miếng dán định hình mạc cơ",d:"Mỗi set đủ 10 hộp, bạn được trộn các loại:\n• Loại hình giọt nước (27 miếng/hộp): dán nếp nhăn vùng mắt, nhăn mũi, nhăn ấn đường 1 nếp\n• Loại hình chữ T (12 miếng/hộp): dán ấn đường nhiều nếp, đầu lông mày bó, rãnh cười\n• Loại hình lưỡi liềm (24 miếng/hộp): dán nếp nhăn dưới mắt, rãnh lệ, nhăn trán\nMiếng dán không làm hết nếp nhăn, hỗ trợ định hình mạc cơ sau tập luyện, kết quả khác nhau ở mỗi người.",c:300000,f:"mieng-dan-dinh-hinh.jpg",show:true,choose:true},
     {id:"danco",n:"Set 20 miếng dán nếp nhăn cổ",d:"Hỗ trợ giảm hình thành nếp nhăn mới vùng cổ. Dùng sau khi làm đào hoa cứu vùng cổ, hỗ trợ hạn chế dính tắc mạc cơ tầng nông. Kết quả khác nhau tuỳ người.",c:150000,f:"mieng-dan-nep-nhan-co.jpg",show:true}]}
   ];
   var ACC="0071001401761", BIN="970436";
@@ -2532,7 +2532,7 @@ var qrcode = function() {
       html+='<div class="card" id="c-'+p.id+'"><div class="pic"><img src="'+(p.f||IMG+p.i)+'" alt="'+esc(p.n)+'" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.innerHTML=\'<span class=ph>🌸</span>\'"></div>'+
       '<div class="body"><h4>'+esc(p.n)+'</h4><p class="d'+(p.show?' show':'')+'">'+esc(p.d)+'</p><div class="price">'+vnd(p.c)+'</div>'+
       '<div class="act"><button type="button" class="pick" id="pk-'+p.id+'" data-id="'+p.id+'" data-d="1">Chọn mua</button>'+
-      '<div class="qty" id="qb-'+p.id+'" hidden><button type="button" data-id="'+p.id+'" data-d="-1" aria-label="Giảm">−</button><span id="q-'+p.id+'">0</span><button type="button" data-id="'+p.id+'" data-d="1" aria-label="Tăng">+</button></div>'+(p.choose?'<label class="kind" id="kb-'+p.id+'" hidden>Ghi loại và số hộp bạn muốn (giọt nước, chữ T, lưỡi liềm)<input id="k-'+p.id+'" maxlength="200" placeholder="Ghi vào đây"></label>':'')+'</div></div></div>';
+      '<div class="qty" id="qb-'+p.id+'" hidden><button type="button" data-id="'+p.id+'" data-d="-1" aria-label="Giảm">−</button><span id="q-'+p.id+'">0</span><button type="button" data-id="'+p.id+'" data-d="1" aria-label="Tăng">+</button></div>'+(p.choose?'<label class="kind" id="kb-'+p.id+'" hidden>Ghi loại và số hộp cho đủ 10 hộp mỗi set. Ví dụ: 4 giọt nước, 3 chữ T, 3 lưỡi liềm<input id="k-'+p.id+'" maxlength="200" placeholder="Ghi vào đây"></label>':'')+'</div></div></div>';
     });
     html+='</div>';
   });

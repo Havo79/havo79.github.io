@@ -33,7 +33,11 @@ h3.cat{font-size:16px;font-weight:700;color:var(--pink);margin:24px 0 12px;lette
 .card p.d{font-size:13.5px;color:var(--mute);flex:1}
 .row{display:flex;align-items:center;justify-content:space-between;margin-top:8px}
 .price{font-weight:800;color:var(--pink);font-size:18px}
-.act{margin-top:8px}.pick{width:100%;padding:12px 14px;border:0;border-radius:999px;background:var(--pink);color:#fff;font-weight:700;font-size:15.5px;cursor:pointer;font-family:inherit;box-shadow:0 5px 14px rgba(194,24,91,.25)}.pick:active{background:var(--pink-d)}.card.on .pic{position:relative}.card.on .pic:after{content:"✓ Đã chọn";position:absolute;top:10px;left:10px;background:var(--pink);color:#fff;font-size:13px;font-weight:700;padding:4px 12px;border-radius:999px}.hint{color:var(--mute);font-size:14.5px;margin:0 0 4px}.btn.ready{animation:glow 1.6s ease-in-out infinite}@keyframes glow{0%,100%{box-shadow:0 6px 18px rgba(194,24,91,.28)}50%{box-shadow:0 0 0 6px rgba(194,24,91,.22),0 6px 18px rgba(194,24,91,.4)}}.qty{display:flex;align-items:center;justify-content:space-between;width:100%;border:1.5px solid var(--pink);border-radius:999px;overflow:hidden;background:#fff}
+.act{margin-top:8px}
+.card p.d{white-space:pre-line}
+.kind{display:block;margin-top:10px;font-size:13px;color:var(--pink-d);font-weight:600}
+.kind[hidden]{display:none}
+.kind input{width:100%;margin-top:5px;padding:9px 10px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:16px;font-weight:400;box-sizing:border-box}.pick{width:100%;padding:12px 14px;border:0;border-radius:999px;background:var(--pink);color:#fff;font-weight:700;font-size:15.5px;cursor:pointer;font-family:inherit;box-shadow:0 5px 14px rgba(194,24,91,.25)}.pick:active{background:var(--pink-d)}.card.on .pic{position:relative}.card.on .pic:after{content:"✓ Đã chọn";position:absolute;top:10px;left:10px;background:var(--pink);color:#fff;font-size:13px;font-weight:700;padding:4px 12px;border-radius:999px}.hint{color:var(--mute);font-size:14.5px;margin:0 0 4px}.btn.ready{animation:glow 1.6s ease-in-out infinite}@keyframes glow{0%,100%{box-shadow:0 6px 18px rgba(194,24,91,.28)}50%{box-shadow:0 0 0 6px rgba(194,24,91,.22),0 6px 18px rgba(194,24,91,.4)}}.qty{display:flex;align-items:center;justify-content:space-between;width:100%;border:1.5px solid var(--pink);border-radius:999px;overflow:hidden;background:#fff}
 .qty button{flex:0 0 44px;height:40px;border:0;background:#fff;color:var(--pink);font-size:20px;font-weight:700;cursor:pointer;font-family:inherit}
 .qty button:active{background:var(--pink-xl)}
 .qty span{min-width:30px;text-align:center;font-weight:700}
@@ -77,7 +81,7 @@ footer{text-align:center;color:var(--mute);font-size:13.5px;padding:30px 16px 10
 footer a{color:var(--pink)}
 .toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:50}
 .toast.on{opacity:1}
-@media(max-width:700px){.paygrid{grid-template-columns:1fr}.paygrid #qrwrap{max-width:260px;margin:0 auto}.grid{grid-template-columns:1fr 1fr;gap:10px}.card .body{padding:10px 12px 12px}.card h4{font-size:14.5px}.card p.d{display:none}.price{font-size:15px}.qty button{flex:0 0 40px;height:38px}.row{flex-direction:column;align-items:flex-start;gap:8px}}
+@media(max-width:700px){.paygrid{grid-template-columns:1fr}.paygrid #qrwrap{max-width:260px;margin:0 auto}.grid{grid-template-columns:1fr 1fr;gap:10px}.card .body{padding:10px 12px 12px}.card h4{font-size:14.5px}.card p.d:not(.show){display:none}.price{font-size:15px}.qty button{flex:0 0 40px;height:38px}.row{flex-direction:column;align-items:flex-start;gap:8px}}
 @media(max-width:380px){.grid{grid-template-columns:1fr}}
 
 /* Quà tặng cho khách (giống khoá 14 ngày) */
@@ -2503,12 +2507,17 @@ var qrcode = function() {
     {id:"guasha",n:"Bộ Gua Sha sừng trâu",d:"Xuất xứ Trung Quốc · sừng trâu 15 năm tuổi, chế tác thủ công. Dùng để thông huyệt, giãn cơ mặt, hỗ trợ dẫn lưu khí huyết và bạch huyết khi lướt nhẹ trên da.",c:180000,i:"e6/d6/64/8d/1c553666e97c3fd00de6b4bda7bfc13f0d9b1ea53ad28c0171f2f6fb-w:750-h:750-l:104820-t:image/jpeg.jpg"},
     {id:"luoc2",n:"Lược gỗ sừng hươu 2 đầu (cặp)",d:"Xuất xứ Trung Quốc · lược gỗ sừng hươu 2 đầu. Dùng để chải thông kinh lạc, giãn cơ vùng đầu, hỗ trợ định hình form mặt.",c:100000,i:"98/7d/3d/d8/96ea52379013f26aed663ee8c873b183a67f703422292b7e0288a2d4-w:800-h:800-l:181661-t:image/jpeg.jpg"},
     {id:"luocdai",n:"Lược gỗ sừng hươu cán dài (cặp)",d:"Xuất xứ Trung Quốc · lược gỗ sừng hươu cán dài. Dùng để chải thông kinh lạc, giãn cơ vùng đầu.",c:100000,i:"a5/0c/35/f1/d0d63fc82d3047aba590c71b285bce4fad3f39b00dba90c44fbc9f98-w:800-h:800-l:221371-t:image/jpeg.jpg"},
-    {id:"gay",n:"Gậy massage bụng",d:"Xuất xứ Trung Quốc · gậy massage bụng. Dùng để giãn cơ bụng, chải thông kinh lạc, hỗ trợ cảm giác gọn vòng bụng khi tập luyện đều đặn. Kết quả khác nhau tuỳ người.",c:199000,i:"1a/03/0d/02/6440ff66f58b99c8be251bb128484cdd547cdc2921452d20fc1cc2f7-w:750-h:1000-l:133676-t:image/jpeg.jpg"}]},
+    {id:"gay",n:"Gậy massage bụng",d:"Xuất xứ Trung Quốc · gậy massage bụng. Dùng để giãn cơ bụng, chải thông kinh lạc, hỗ trợ cảm giác gọn vòng bụng khi tập luyện đều đặn. Kết quả khác nhau tuỳ người.",c:199000,i:"1a/03/0d/02/6440ff66f58b99c8be251bb128484cdd547cdc2921452d20fc1cc2f7-w:750-h:1000-l:133676-t:image/jpeg.jpg"},
+    {id:"haxi",n:"Thanh lăn massage Haxi (dây đau xương) 100g",d:"Haxi Massage Cream · thanh lăn massage 100g. Đầu thanh lăn 3 bi massage sâu, êm dịu. Kết hợp 7 dược liệu (lộc đề xanh, quả nhân sâm, hạt dè ngựa, quả hòe, gừng, thiên niên kiện, nhũ hương) theo nguyên lý Đông phương. Hỗ trợ thư giãn cơ vùng cổ vai gáy, lưng và khớp sau ngày dài hoặc sau tập. Dễ mang theo, dùng mọi lúc, mọi nơi. Kết quả khác nhau tuỳ người.",c:279000,f:"thanh-lan-haxi.jpg",show:true},
+    {id:"haxi5",n:"Gói đại sứ sức khoẻ: 5 thanh lăn Haxi",d:"Combo 5 thanh lăn Haxi (giá gốc 1.395.000đ). Quyền lợi: được học chuyên sâu kỹ thuật hỗ trợ tại nhà cho nhiều vấn đề sức khoẻ thường gặp, học cách chia sẻ giá trị sức khoẻ tới người xung quanh, và có cơ hội thu nhập tuỳ mức độ nỗ lực của mỗi người.",c:1116000,f:"thanh-lan-haxi.jpg",show:true}]},
    {t:"Đào hoa cứu",p:[
     {id:"daohoa",n:"Bộ đào hoa cứu",d:"Xuất xứ Trung Quốc · bộ 2 đầu. Kết hợp đá biên và viên ngải để dẫn lưu khí huyết, đả thông kinh lạc nâng cao, hỗ trợ cảm giác da cơ săn chắc hơn.",c:580000,i:"85/c9/c8/05/18ffc7edc19ef2f5d3c18440f7c3f83454d3a3696151553f3b2493b2-w:800-h:800-l:126186-t:image/jpeg.jpg"}]},
    {t:"Ngải",p:[
     {id:"rum",n:"Ngải rum 54 viên (hộp)",d:"Hộp 54 viên · thương hiệu Nam Kinh Đồng Nhân Đường, Trung Quốc. Dùng phối hợp với đào hoa cứu, tăng nhiệt cho đá biên, bổ sung năng lượng từ hoa rum.",c:170000,i:"e2/dc/61/8d/551bee50860ed5f818806f4f8d6d5ba27f59bb86b3004b2d8ab2e7ed-w:800-h:800-l:208067-t:image/jpeg.jpg"},
-    {id:"nhung",n:"Ngải nhung 54 viên (hộp)",d:"Hộp 54 viên · thương hiệu Nam Kinh Đồng Nhân Đường, Trung Quốc. Dùng phối hợp với đào hoa cứu.",c:110000,i:"85/67/ab/25/e079e28e92a5544975c22502d9f39e4659f87e1b89c94d14d6079925-w:800-h:800-l:232742-t:image/jpeg.jpg"}]}
+    {id:"nhung",n:"Ngải nhung 54 viên (hộp)",d:"Hộp 54 viên · thương hiệu Nam Kinh Đồng Nhân Đường, Trung Quốc. Dùng phối hợp với đào hoa cứu.",c:110000,i:"85/67/ab/25/e079e28e92a5544975c22502d9f39e4659f87e1b89c94d14d6079925-w:800-h:800-l:232742-t:image/jpeg.jpg"}]},
+   {t:"Miếng dán định hình",p:[
+    {id:"danmacco",n:"Set 10 hộp miếng dán định hình mạc cơ",d:"• Loại hình giọt nước (27 miếng/hộp): dán nếp nhăn vùng mắt, nhăn mũi, nhăn ấn đường 1 nếp\n• Loại hình chữ T (12 miếng/hộp): dán ấn đường nhiều nếp, đầu lông mày bó, rãnh cười\n• Loại hình lưỡi liềm (24 miếng/hộp): dán nếp nhăn dưới mắt, rãnh lệ, nhăn trán\nMiếng dán không làm hết nếp nhăn, hỗ trợ định hình mạc cơ sau tập luyện, kết quả khác nhau ở mỗi người.",c:300000,f:"mieng-dan-dinh-hinh.jpg",show:true,choose:true},
+    {id:"danco",n:"Set 20 miếng dán nếp nhăn cổ",d:"Hỗ trợ giảm hình thành nếp nhăn mới vùng cổ. Dùng sau khi làm đào hoa cứu vùng cổ, hỗ trợ hạn chế dính tắc mạc cơ tầng nông. Kết quả khác nhau tuỳ người.",c:150000,f:"mieng-dan-nep-nhan-co.jpg",show:true}]}
   ];
   var ACC="0071001401761", BIN="970436";
   var $=function(id){return document.getElementById(id)};
@@ -2520,21 +2529,22 @@ var qrcode = function() {
     html+='<h3 class="cat">'+esc(c.t)+'</h3><div class="grid">';
     c.p.forEach(function(p){
       all[p.id]=p; qty[p.id]=0;
-      html+='<div class="card" id="c-'+p.id+'"><div class="pic"><img src="'+IMG+p.i+'" alt="'+esc(p.n)+'" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.innerHTML=\'<span class=ph>🌸</span>\'"></div>'+
-      '<div class="body"><h4>'+esc(p.n)+'</h4><p class="d">'+esc(p.d)+'</p><div class="price">'+vnd(p.c)+'</div>'+
+      html+='<div class="card" id="c-'+p.id+'"><div class="pic"><img src="'+(p.f||IMG+p.i)+'" alt="'+esc(p.n)+'" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.innerHTML=\'<span class=ph>🌸</span>\'"></div>'+
+      '<div class="body"><h4>'+esc(p.n)+'</h4><p class="d'+(p.show?' show':'')+'">'+esc(p.d)+'</p><div class="price">'+vnd(p.c)+'</div>'+
       '<div class="act"><button type="button" class="pick" id="pk-'+p.id+'" data-id="'+p.id+'" data-d="1">Chọn mua</button>'+
-      '<div class="qty" id="qb-'+p.id+'" hidden><button type="button" data-id="'+p.id+'" data-d="-1" aria-label="Giảm">−</button><span id="q-'+p.id+'">0</span><button type="button" data-id="'+p.id+'" data-d="1" aria-label="Tăng">+</button></div></div></div></div>';
+      '<div class="qty" id="qb-'+p.id+'" hidden><button type="button" data-id="'+p.id+'" data-d="-1" aria-label="Giảm">−</button><span id="q-'+p.id+'">0</span><button type="button" data-id="'+p.id+'" data-d="1" aria-label="Tăng">+</button></div>'+(p.choose?'<label class="kind" id="kb-'+p.id+'" hidden>Ghi loại và số hộp bạn muốn (giọt nước, chữ T, lưỡi liềm)<input id="k-'+p.id+'" maxlength="200" placeholder="Ghi vào đây"></label>':'')+'</div></div></div>';
     });
     html+='</div>';
   });
   $("list").innerHTML=html;
   function totals(){var n=0,t=0;for(var k in qty){n+=qty[k];t+=qty[k]*all[k].c}return {n:n,t:t}}
   function refresh(){var s=totals();$("cnt").textContent="Tạm tính ("+s.n+" sản phẩm)";$("tot").textContent=vnd(s.t);$("go").disabled=s.n===0;
-    for(var k in qty){$("q-"+k).textContent=qty[k];$("c-"+k).classList.toggle("on",qty[k]>0);$("pk-"+k).hidden=qty[k]>0;$("qb-"+k).hidden=qty[k]===0}
+    for(var k in qty){$("q-"+k).textContent=qty[k];$("c-"+k).classList.toggle("on",qty[k]>0);$("pk-"+k).hidden=qty[k]>0;$("qb-"+k).hidden=qty[k]===0;if(all[k].choose)$("kb-"+k).hidden=qty[k]===0}
     if(s.n===0)$("cnt").textContent="Chưa chọn sản phẩm nào";$("go").classList.toggle("ready",s.n>0)}
   $("list").addEventListener("click",function(e){var b=e.target;while(b&&b!==this&&!(b.getAttribute&&b.getAttribute("data-id")))b=b.parentNode;if(!b||b===this)return;var id=b.getAttribute("data-id");qty[id]=Math.max(0,Math.min(99,qty[id]+parseInt(b.getAttribute("data-d"),10)));refresh()});
   function show(sec){["s1","s2","s3"].forEach(function(x){$(x).hidden=(x!==sec)});$("bar").hidden=(sec==="s3");document.body.style.paddingBottom=sec==="s3"?"30px":"";window.scrollTo({top:0,behavior:"smooth"})}
-  $("go").onclick=function(){show("s2")};
+  function kind(k){return all[k].choose?$("k-"+k).value.trim():""}
+  $("go").onclick=function(){for(var k in qty){if(qty[k]>0&&all[k].choose&&!kind(k)){toast("Bạn ghi giúp loại miếng dán muốn lấy nhé");$("k-"+k).focus();return}}show("s2")};
   $("back2").onclick=function(){show("s1")};
   var toastT;function toast(m){var t=$("toast");t.textContent=m||"Đã chép";t.classList.add("on");clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove("on")},1600)}
   function copy(txt){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){toast()},function(){fb(txt)})}else fb(txt)}
@@ -2554,7 +2564,7 @@ var qrcode = function() {
     var s=totals();if(!s.n){err.textContent="Bạn chọn ít nhất 1 sản phẩm nhé.";return}
     err.textContent="";
     var ck="DC "+p, rows="", lines=[];
-    for(var k in qty){if(qty[k]>0){rows+='<tr><td>'+esc(all[k].n)+' × '+qty[k]+'</td><td>'+vnd(all[k].c*qty[k])+'</td></tr>';lines.push("- "+all[k].n+" x"+qty[k])}}
+    for(var k in qty){if(qty[k]>0){rows+='<tr><td>'+esc(all[k].n)+' × '+qty[k]+(kind(k)?'<br><small>Loại: '+esc(kind(k))+'</small>':'')+'</td><td>'+vnd(all[k].c*qty[k])+'</td></tr>';lines.push("- "+all[k].n+" x"+qty[k]+(kind(k)?" (loại: "+kind(k)+")":""))}}
     rows+='<tr class="tot"><td>Tổng cộng <small style="font-weight:400;color:var(--mute)">(chưa gồm phí ship, khách tự trả)</small></td><td>'+vnd(s.t)+'</td></tr>';
     $("sum").innerHTML=rows;
     $("pname").textContent=n;$("amt").textContent=vnd(s.t);$("ck").textContent=ck;$("ck2").textContent=ck;
